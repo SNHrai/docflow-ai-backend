@@ -1,0 +1,36 @@
+server:
+  port: 8080
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/docflow_ai}
+  servlet:
+    multipart:
+      max-file-size: ${MAX_FILE_SIZE:10MB}
+      max-request-size: ${MAX_REQUEST_SIZE:10MB}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+docflow:
+  security:
+    jwt:
+      secret: ${JWT_SECRET} # required
+      issuer: docflow-ai
+      expiration-minutes: ${JWT_EXP_MINUTES:120}
+  openai:
+    api-key: ${OPENAI_API_KEY} # required
+    base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+    model: ${OPENAI_MODEL:gpt-4o-mini}
+    timeout-seconds: ${OPENAI_TIMEOUT_SECONDS:25}
+    max-retries: ${OPENAI_MAX_RETRIES:3}
+    temperature: ${OPENAI_TEMPERATURE:0.0}
+
+logging:
+  level:
+    root: INFO
+    com.docflowai: INFO
